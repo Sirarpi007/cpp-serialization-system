@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">I</div>
+                <div>
+                    <h2>InvenTrack</h2>
+                    <span>Management System</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MAIN MENU</div>
+
+            <nav>
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <span>▣</span> Products
+                </a>
+                <a href="#" class="nav-item" data-page="customers">
+                    <span>♙</span> Customers
+                </a>
+                <a href="#" class="nav-item" data-page="orders">
+                    <span>▤</span> Orders
+                </a>
+            </nav>
+
+            <div class="menu-label system-label">SYSTEM</div>
+
+            <nav>
+                <a href="#" class="nav-item" data-page="serialization">
+                    <span>⇄</span> Serialization
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <span>System Manager</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb">Workspace / <span id="current-section">Dashboard</span></div>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="status-dot"></span>
+                    <span>System Online</span>
+                    <div class="top-avatar">A</div>
+                </div>
+            </header>
+
+            <section id="dashboard" class="page active-page">
+
+                <div class="welcome">
+                    <div>
+                        <h2>Welcome back, Administrator</h2>
+                        <p>Here is what's happening with your inventory today.</p>
+                    </div>
+                    <div class="date-label" id="today-date"></div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Products</span>
+                            <div class="stat-icon blue">▣</div>
+                        </div>
+                        <h2 id="total-products">0</h2>
+                        <p>Registered products</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Customers</span>
+                            <div class="stat-icon purple">♙</div>
+                        </div>
+                        <h2 id="total-customers">0</h2>
+                        <p>Registered customers</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Orders</span>
+                            <div class="stat-icon orange">▤</div>
+                        </div>
+                        <h2 id="total-orders">0</h2>
+                        <p>Created orders</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Inventory Value</span>
+                            <div class="stat-icon green">$</div>
+                        </div>
+                        <h2 id="inventory-value">$0.00</h2>
+                        <p>Current stock value</p>
+                    </div>
+
+                </div>
+
+                <div class="content-grid">
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Recent Activity</h3>
+                                <p>Overview of system operations</p>
+                            </div>
+                            <span class="live-badge">LIVE</span>
+                        </div>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">◷</div>
+                            <h4>No recent activity</h4>
+                            <p>System activity will appear here.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>System Status</h3>
+                                <p>Application information</p>
+                            </div>
+                        </div>
+
+                        <div class="system-info">
+                            <div>
+                                <span>Application</span>
+                                <strong>InvenTrack</strong>
+                            </div>
+                            <div>
+                                <span>Backend</span>
+                                <strong class="online">C++</strong>
+                            </div>
+                            <div>
+                                <span>Text Format</span>
+                                <strong>TXT</strong>
+                            </div>
+                            <div>
+                                <span>Binary Format</span>
+                                <strong>BIN</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="products" class="page">
+                <div class="panel">
+                    <h3>Product Management</h3>
+                    <p>Add, view and manage physical and digital products.</p>
+
+                    <div class="product-form">
+                        <h4>Add New Product</h4>
+
+                        <form id="product-form">
+
+                            <div class="form-group">
+                                <label for="product-id">Product ID</label>
+                                <input type="number" id="product-id"
+                                       placeholder="Enter product ID" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="product-name">Product Name</label>
+                                <input type="text" id="product-name"
+                                       placeholder="Enter product name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="product-type">Product Type</label>
+                                <select id="product-type" required>
+                                    <option value="Physical">Physical Product</option>
+                                    <option value="Digital">Digital Product</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="product-price">Price</label>
+                                <input type="number" id="product-price"
+                                       min="0.01" step="0.01"
+                                       placeholder="Enter price" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="product-quantity">Quantity</label>
+                                <input type="number" id="product-quantity"
+                                       min="0" placeholder="Enter quantity" required>
+                            </div>
+
+                            <div class="form-group" id="physical-field">
+                                <label for="product-weight">Weight (kg)</label>
+                                <input type="number" id="product-weight"
+                                       min="0.01" step="0.01"
+                                       placeholder="Enter weight">
+                            </div>
+
+                            <div class="form-group" id="digital-field"
+                                 style="display:none;">
+                                <label for="product-size">File Size (MB)</label>
+                                <input type="number" id="product-size"
+                                       min="0.01" step="0.01"
+                                       placeholder="Enter file size">
+                            </div>
+
+                            <button type="submit" class="primary-btn">
+                                Add Product
+                            </button>
+
+                            <p id="product-message"></p>
+                        </form>
+                    </div>
+
+                    <div class="product-list">
+                        <h4>Products List</h4>
+
+                        <div class="product-filters">
+                            <input
+                                type="text"
+                                id="product-search"
+                                placeholder="Search products..."
+                            >
+
+                            <select id="product-filter">
+                                <option value="All">All Products</option>
+                                <option value="Physical">Physical Products</option>
+                                <option value="Digital">Digital Products</option>
+                            </select>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="products-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="customers" class="page">
+                <div class="panel">
+                    <h3>Customer Management</h3>
+                    <p>Add, view and manage registered customers.</p>
+
+                    <div class="customer-form">
+                        <h4 id="customer-form-title">Add New Customer</h4>
+
+                        <form id="customer-form">
+                            <div class="form-group">
+                                <label for="customer-id">Customer ID</label>
+                                <input type="number" id="customer-id" required placeholder="Enter customer ID">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customer-name">Full Name</label>
+                                <input type="text" id="customer-name" required placeholder="Enter full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customer-email">Email</label>
+                                <input type="email" id="customer-email" required placeholder="Enter email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customer-phone">Phone</label>
+                                <input type="text" id="customer-phone" required placeholder="Enter phone number">
+                            </div>
+
+                            <button type="submit" class="primary-btn" id="customer-submit-btn">
+                                Add Customer
+                            </button>
+
+                            <button type="button" id="customer-cancel-btn" style="display:none;">
+                                Cancel Edit
+                            </button>
+
+                            <p id="customer-message"></p>
+                        </form>
+                    </div>
+
+                    <div class="customer-list">
+                        <h4>Customers List</h4>
+
+                        <div class="customer-filters">
+                            <input type="text" id="customer-search" placeholder="Search customers...">
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+           <section id="orders" class="page">
+                <div class="panel">
+                    <h3>Order Management</h3>
+                    <p>Create and manage customer orders.</p>
+
+                    <div class="product-form">
+                        <h4>Create New Order</h4>
+
+                        <form id="order-form">
+                            <div class="form-group">
+                                <label for="order-id">Order ID</label>
+                                <input type="number" id="order-id" placeholder="Enter order ID" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="order-customer-id">Customer ID</label>
+                                <input type="number" id="order-customer-id" placeholder="Enter customer ID" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="order-product-id">Product ID</label>
+                                <input type="number" id="order-product-id" placeholder="Enter product ID" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="order-quantity">Quantity</label>
+                                <input type="number" id="order-quantity" min="1" placeholder="Enter quantity" required>
+                            </div>
+
+                            <button type="submit" class="primary-btn">Create Order</button>
+                            <p id="order-message"></p>
+                        </form>
+                    </div>
+
+                    <div class="product-list">
+                        <h4>Orders List</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer ID</th>
+                                        <th>Status</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+       <section id="serialization" class="page">
+                <div class="panel">
+                    <h3>Serialization Center</h3>
+                    <p>Save and restore system objects using different formats.</p>
+
+                    <div class="serialization-grid">
+                        <div class="format-card">
+                            <div class="format-icon text-format">TXT</div>
+                            <h4>Text Serialization</h4>
+                            <p>Save and restore objects in a readable text format.</p>
+                            <button class="primary-btn" id="save-txt-btn" type="button">Save as TXT</button>
+                            <button class="secondary-btn" id="load-txt-btn" type="button">Load TXT</button>
+                        </div>
+
+                        <div class="format-card">
+                            <div class="format-icon binary-format">BIN</div>
+                            <h4>Binary Serialization</h4>
+                            <p>Save and restore objects in a compact binary format.</p>
+                            <button class="primary-btn" id="save-bin-btn" type="button">Save as BIN</button>
+                            <button class="secondary-btn" id="load-bin-btn" type="button">Load BIN</button>
+                        </div>
+                    </div>
+
+                    <p id="serialization-message" style="margin-top: 16px; font-size: 13px;"></p>
+                </div>
+            </section>
+
+            <footer>
+                <span>InvenTrack © 2026</span>
+                <span>Inventory & Serialization Management System</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

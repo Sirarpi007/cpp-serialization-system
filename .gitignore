@@ -1,0 +1,9 @@
+*.exe
+*.o
+*.obj
+*.out
+inventory_data.txt
+inventory_data.bin
+.vscode/
+.vs/
+build/
